@@ -4,101 +4,208 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Asyikin & Aqashah | Wedding Invitation</title>
 
 <style>
+
+/* OPTIONAL CUSTOM FONTS
+   Upload your licensed font files into the repository:
+   aniyah.woff2
+   the-seasons.woff2
+*/
+
+@font-face {
+  font-family: "Aniyah";
+  src: url("aniyah.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "The Seasons";
+  src: url("the-seasons.woff2") format("woff2");
+}
+
+:root {
+  --background: #eeece6;
+  --black: #171717;
+}
+
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
-  background: #F5F2EB;
-  color: #526052;
-  font-family: Georgia, serif;
+  background: var(--background);
+  color: var(--black);
+  font-family: "The Seasons", Georgia, serif;
   text-align: center;
 }
 
+/* FIRST PAGE / COVER */
+
 .cover {
   min-height: 100svh;
-  background: #E8EDE4;
+  position: relative;
+  overflow: hidden;
+  background: var(--background);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 35px 20px;
+  padding: 70px 24px 100px;
+}
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
 }
 
 .small-title {
-  font-family: Arial, sans-serif;
-  font-size: 10px;
-  letter-spacing: 4px;
-}
-
-h1 {
-  font-size: clamp(38px, 9vw, 65px);
-  font-weight: normal;
-  margin: 25px 0;
-}
-
-.date {
+  font-family: "The Seasons", Georgia, serif;
+  font-size: 11px;
   letter-spacing: 3px;
-  font-size: 13px;
 }
+
+.couple-name {
+  font-family: "Aniyah", cursive;
+  font-size: clamp(48px, 10vw, 78px);
+  font-weight: normal;
+  line-height: 1.2;
+  margin: 28px 0;
+  color: #000;
+}
+
+.cover-date {
+  font-family: "The Seasons", Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 3px;
+  line-height: 2;
+}
+
+.cover-message {
+  font-family: "The Seasons", Georgia, serif;
+  font-size: 14px;
+  line-height: 2;
+  margin-top: 25px;
+}
+
+/* FLORAL IMAGE PLACEHOLDERS */
+
+.lily-left {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 190px;
+  height: 230px;
+  background-image: url("pink-lily-left.png");
+  background-size: contain;
+  background-position: top left;
+  background-repeat: no-repeat;
+  z-index: 1;
+}
+
+.lily-right {
+  position: absolute;
+  top: 35%;
+  right: 0;
+  width: 180px;
+  height: 230px;
+  background-image: url("pink-lily-right.png");
+  background-size: contain;
+  background-position: center right;
+  background-repeat: no-repeat;
+  z-index: 1;
+}
+
+.foreground-plants {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 180px;
+  background-image: url("foreground-plants.png");
+  background-size: cover;
+  background-position: bottom center;
+  background-repeat: no-repeat;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* BUTTON */
 
 button, .map-button {
-  background: #596B59;
-  color: white;
-  border: 0;
-  padding: 15px 28px;
-  border-radius: 30px;
+  background: #171717;
+  color: #fff;
+  border: none;
+  padding: 15px 30px;
   text-decoration: none;
-  font-size: 11px;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
   letter-spacing: 2px;
   cursor: pointer;
+  display: inline-block;
 }
 
 .open-button {
-  margin-top: 30px;
+  margin-top: 28px;
 }
+
+/* INVITATION CONTENT */
 
 .invitation {
   display: none;
-  max-width: 600px;
+  max-width: 650px;
   margin: auto;
-  padding: 65px 22px;
+  padding: 75px 25px;
 }
 
 .section {
-  margin: 60px 0;
+  margin: 75px 0;
 }
 
 h2 {
-  font-size: 34px;
+  font-family: "The Seasons", Georgia, serif;
+  font-size: 32px;
   font-weight: normal;
+  line-height: 1.4;
 }
 
 .details {
-  line-height: 2;
+  line-height: 2.2;
+  font-size: 15px;
 }
+
+.section-divider {
+  width: 45px;
+  height: 1px;
+  background: #171717;
+  margin: 35px auto;
+}
+
+/* COUNTDOWN */
 
 .countdown {
   display: flex;
   justify-content: center;
-  gap: 9px;
-  margin: 30px 0;
+  gap: 12px;
+  margin: 35px 0;
 }
 
 .count-box {
-  background: #E8EDE4;
-  padding: 14px 8px;
-  border-radius: 8px;
   min-width: 65px;
+  padding: 16px 8px;
+  border: 1px solid rgba(0,0,0,0.25);
 }
 
 .count-box strong {
   display: block;
-  font-size: 23px;
+  font-size: 24px;
   font-weight: normal;
 }
 
@@ -108,65 +215,112 @@ h2 {
   letter-spacing: 1px;
 }
 
-.map-button {
-  display: inline-block;
-  margin-top: 15px;
-}
+/* FOOTER */
 
 .footer {
-  margin-top: 65px;
+  margin-top: 80px;
   font-size: 10px;
   letter-spacing: 3px;
 }
 
-@media (max-width: 360px) {
+@media (max-width: 420px) {
+
+  .lily-left {
+    width: 125px;
+    height: 165px;
+  }
+
+  .lily-right {
+    width: 125px;
+    height: 165px;
+  }
+
+  .foreground-plants {
+    height: 120px;
+  }
+
   .countdown {
-    gap: 5px;
+    gap: 6px;
   }
 
   .count-box {
-    min-width: 57px;
-    padding: 12px 5px;
+    min-width: 58px;
+    padding: 13px 5px;
   }
+
 }
+
 </style>
 </head>
 
 <body>
 
+<!-- FIRST PAGE -->
+
 <section class="cover">
 
-  <p class="small-title">THE WEDDING OF</p>
+  <div class="lily-left"></div>
+  <div class="lily-right"></div>
 
-  <h1>Asyikin & Aqashah</h1>
+  <div class="cover-content">
 
-  <p class="date">10 . 04 . 2027</p>
+    <p class="small-title">THE WEDDING OF</p>
 
-  <p style="font-style:italic; line-height:1.8;">
-    Together with our families,<br>
-    we invite you to celebrate our special day.
-  </p>
+    <h1 class="couple-name">
+      Asyikin & Aqashah
+    </h1>
 
-  <button class="open-button" onclick="openInvitation()">
-    OPEN INVITATION
-  </button>
+    <p class="cover-date">
+      SATURDAY<br>
+      10 APRIL 2027
+    </p>
+
+    <p class="cover-message">
+      Together with our families,<br>
+      we invite you to celebrate our special day.
+    </p>
+
+    <button
+      class="open-button"
+      onclick="openInvitation()">
+      OPEN INVITATION
+    </button>
+
+  </div>
+
+  <div class="foreground-plants"></div>
 
 </section>
 
+
+<!-- SECOND PAGE ONWARDS -->
+
 <main class="invitation" id="invitation">
 
-  <p class="small-title">WITH LOVE AND GRATITUDE</p>
+  <section class="section">
 
-  <h2>Asyikin & Aqashah</h2>
+    <p class="small-title">WITH LOVE AND GRATITUDE</p>
 
-  <p>
-    We would be delighted to have you<br>
-    join us on our special day.
-  </p>
+    <h2>Asyikin & Aqashah</h2>
+
+    <div class="section-divider"></div>
+
+    <p class="details">
+      Together with our beloved families,<br>
+      we cordially invite you to join us<br>
+      in celebrating our wedding day.
+    </p>
+
+  </section>
+
+
+  <!-- COUNTDOWN -->
 
   <section class="section">
 
     <p class="small-title">COUNTDOWN TO FOREVER</p>
+
+    <h2>Our Special Day</h2>
 
     <div class="countdown" id="countdown">
 
@@ -191,48 +345,64 @@ h2 {
       </div>
 
     </div>
+
   </section>
+
+
+  <!-- WEDDING DETAILS -->
 
   <section class="section details">
 
     <p class="small-title">THE WEDDING DETAILS</p>
 
-    <h2>Our Special Day</h2>
+    <h2>Save The Date</h2>
 
-    <p>Saturday, 10 April 2027</p>
+    <div class="section-divider"></div>
 
-    <p>11:00 AM – 4:00 PM</p>
+    <p>
+      Saturday, 10 April 2027
+    </p>
 
-    <p>Homestay Banglow D'sawah Melaka</p>
+    <p>
+      11:00 AM – 4:00 PM
+    </p>
+
+    <p>
+      Homestay Banglow D'sawah Melaka
+    </p>
 
     <a
       class="map-button"
       href="https://www.google.com/maps/search/?api=1&query=Homestay%20Banglow%20D%27sawah%20Melaka"
       target="_blank"
-      rel="noopener"
-    >
+      rel="noopener">
       VIEW LOCATION
     </a>
 
   </section>
 
+
+  <!-- CLOSING -->
+
   <section class="section">
 
-    <p class="small-title">SAVE THE DATE</p>
+    <p class="small-title">A DAY TO REMEMBER</p>
 
     <h2>We Hope to See You</h2>
 
     <p>With love,</p>
 
-    <p>Asyikin & Aqashah</p>
+    <h2>Asyikin & Aqashah</h2>
 
   </section>
+
 
   <div class="footer">
     MADE WITH LOVE
   </div>
 
 </main>
+
 
 <script>
 
