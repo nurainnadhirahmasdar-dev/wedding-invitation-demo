@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Wedding Invitation</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      background: #f5f2eb;
+      color: #526052;
+      text-align: center;
+    }
+
+    .cover {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 30px 20px;
+      background: #e8ede4;
+    }
+
+    .small-title {
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 4px;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 10vw, 65px);
+      font-weight: normal;
+      margin: 10px 0;
+    }
+
+    .date {
+      letter-spacing: 3px;
+      font-size: 13px;
+      margin: 20px 0 35px;
+    }
+
+    button {
+      background: #596b59;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 30px;
+      letter-spacing: 2px;
+      cursor: pointer;
+      font-size: 11px;
+    }
+
+    .invitation {
+      display: none;
+      padding: 65px 22px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .invitation h2 {
+      font-size: 34px;
+      font-weight: normal;
+    }
+
+    .details {
+      margin: 40px 0;
+      line-height: 2;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 30px 0;
+    }
+
+    .count-box {
+      background: #e8ede4;
+      padding: 15px 10px;
+      border-radius: 8px;
+      min-width: 65px;
+    }
+
+    .count-box strong {
+      display: block;
+      font-size: 24px;
+      font-weight: normal;
+    }
+
+    .count-box span {
+      font-family: Arial, sans-serif;
+      font-size: 9px;
+      letter-spacing: 1px;
+    }
+
+    .section {
+      margin: 55px 0;
+    }
+
+    .footer {
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-top: 65px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="cover">
+    <div class="small-title">THE WEDDING OF</div>
+
+    <h1>Aina & Danish</h1>
+
+    <div class="date">15 . 08 . 2027</div>
+
+    <p style="font-style: italic;">
+      Together with our families,<br>
+      we invite you to celebrate our special day.
+    </p>
+
+    <br>
+
+    <button onclick="openInvitation()">
+      OPEN INVITATION
+    </button>
+  </section>
+
+  <main class="invitation" id="invitation">
+
+    <p class="small-title">WITH LOVE AND GRATITUDE</p>
+
+    <h2>Aina & Danish</h2>
+
+    <p>
+      We would be delighted to have you<br>
+      join us on our special day.
+    </p>
+
+    <div class="section">
+      <p class="small-title">COUNTDOWN TO FOREVER</p>
+
+      <div class="countdown">
+        <div class="count-box">
+          <strong id="days">00</strong>
+          <span>DAYS</span>
+        </div>
+
+        <div class="count-box">
+          <strong id="hours">00</strong>
+          <span>HOURS</span>
+        </div>
+
+        <div class="count-box">
+          <strong id="minutes">00</strong>
+          <span>MINS</span>
+        </div>
+
+        <div class="count-box">
+          <strong id="seconds">00</strong>
+          <span>SECS</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section details">
+      <p class="small-title">THE WEDDING DETAILS</p>
+
+      <h2>Our Special Day</h2>
+
+      <p>Sunday, 15 August 2027</p>
+      <p>11:00 AM – 4:00 PM</p>
+      <p>Wedding Venue, Melaka</p>
+    </div>
+
+    <div class="section">
+      <p class="small-title">WE HOPE TO SEE YOU THERE</p>
+      <h2>With Love,</h2>
+      <p>Aina & Danish</p>
+    </div>
+
+    <div class="footer">
+      MADE WITH LOVE
+    </div>
+
+  </main>
+
+  <script>
+    function openInvitation() {
+      document.getElementById("invitation").style.display = "block";
+
+      document.getElementById("invitation").scrollIntoView({
+        behavior: "smooth"
+      });
+    }
+
+    const weddingDate = new Date(
+      "2027-08-15T11:00:00+08:00"
+    ).getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const difference = weddingDate - now;
+
+      if (difference <= 0) {
+        document.querySelector(".countdown").innerHTML =
+          "THE DAY IS HERE!";
+        return;
+      }
+
+      document.getElementById("days").textContent =
+        Math.floor(difference / (1000 * 60 * 60 * 24));
+
+      document.getElementById("hours").textContent =
+        Math.floor((difference / (1000 * 60 * 60)) % 24);
+
+      document.getElementById("minutes").textContent =
+        Math.floor((difference / (1000 * 60)) % 60);
+
+      document.getElementById("seconds").textContent =
+        Math.floor((difference / 1000) % 60);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+
+</body>
+</html>
